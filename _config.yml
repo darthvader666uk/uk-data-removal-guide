@@ -16,9 +16,9 @@ affiliate:
   deleteme: "https://joindeleteme.com/international/"
 
 # Search engine verification: paste the codes from Google Search Console and Bing Webmaster Tools
-# webmaster_verifications:   # uncomment once you have the codes
-#   google: ""
-#   bing: ""
+webmaster_verifications:
+  google: "GHvBNLv7Jv35iDNwRTY2ld0Inqg7Mo_2zCMoR_A6iGI"
+#   bing: ""   # add later from Bing Webmaster Tools
 
 markdown: kramdown
 kramdown:
