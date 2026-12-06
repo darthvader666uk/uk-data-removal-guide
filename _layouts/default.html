@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  <meta name="theme-color" content="#0f766e">
+  <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{{ '/' | relative_url }}">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.6 8 11 4.6-1.4 8-6 8-11V5l-8-3Z" fill="currentColor"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>{{ site.title }}</span>
+      </a>
+      <nav class="site-nav">
+        <a href="{{ '/#guides' | relative_url }}">Guides</a>
+        <a class="nav-cta" href="{{ '/opt-out-of-the-open-register/' | relative_url }}">Start here</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {{ content }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p><strong>{{ site.title }}</strong><br>Free UK guides, checked by hand. Not legal advice.</p>
+      <p><a href="{{ '/#guides' | relative_url }}">All guides</a> · <a href="{{ '/affiliate-disclosure/' | relative_url }}">Affiliate disclosure</a> · <a href="https://www.buymeacoffee.com/darthvader666uk" rel="noopener">Buy me a coffee</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // Copy button on every letter/email template (blockquotes inside guides)
+    document.querySelectorAll('.prose blockquote').forEach(function (q) {
+      var b = document.createElement('button');
+      b.className = 'copy-btn';
+      b.type = 'button';
+      b.textContent = 'Copy';
+      b.addEventListener('click', function () {
+        var text = q.innerText.replace(/\nCopy$/, '').trim();
+        navigator.clipboard.writeText(text).then(function () {
+          b.textContent = 'Copied';
+          setTimeout(function () { b.textContent = 'Copy'; }, 1800);
+        });
+      });
+      q.appendChild(b);
+    });
+  </script>
+</body>
+</html>

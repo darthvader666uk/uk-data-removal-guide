@@ -1,0 +1,60 @@
+---
+layout: default
+---
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow eyebrow-light">Free · UK only · Checked by hand</p>
+    <h1>Get your details off UK people-search sites</h1>
+    <p class="lede">Searched your own name and found your address on a site you've never heard of? You're not the only one. These guides show you the free way off, step by step.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="{{ '/opt-out-of-the-open-register/' | relative_url }}">Start here: the open register</a>
+      <a class="btn btn-ghost" href="#guides">See all guides</a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap how">
+  <h2>SO this is how it works</h2>
+  <div class="steps">
+    <div class="step">
+      <span class="step-num">1</span>
+      <h3>Cut off the supply</h3>
+      <p>Most of these sites buy the open electoral register. Opt out once (2 minutes, free) and new copies wont have you.</p>
+    </div>
+    <div class="step">
+      <span class="step-num">2</span>
+      <h3>Remove what's already out there</h3>
+      <p>Copies already sold stay sold, so take yourself off each site that has you. Every guide gives the free form first.</p>
+    </div>
+    <div class="step">
+      <span class="step-num">3</span>
+      <h3>Object if you come back</h3>
+      <p>Turned up again? Each guide has a letter you can copy, using the UK GDPR rights that actually apply to that site.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <a class="callout" href="{{ '/paid-data-removal-services-uk/' | relative_url }}">
+    <span class="callout-icon">!</span>
+    <span><strong>Thinking of paying for a removal service?</strong> Most are built for the US and some skip 192.com, TraceGenie and ukphonebook. See what each one actually covers in the UK first.</span>
+    <span class="arrow">→</span>
+  </a>
+</section>
+
+<section class="wrap" id="guides">
+  <h2>The guides</h2>
+  {% assign guides = site.pages | where_exp: "p", "p.checked" | sort: "order" %}
+  <div class="cards">
+    {% for g in guides %}
+    {% assign words = g.content | strip_html | number_of_words %}
+    <a class="card" href="{{ g.url | relative_url }}">
+      <span class="card-tag">{% if forloop.first %}Start here{% elsif g.tag %}{{ g.tag }}{% else %}Removal guide{% endif %}</span>
+      <h3>{{ g.title | split: " (" | first }}</h3>
+      <p>{{ g.description | truncatewords: 24 }}</p>
+      <span class="card-foot">{{ words | divided_by: 200 | at_least: 1 }} min read <span class="arrow">→</span></span>
+    </a>
+    {% endfor %}
+  </div>
+  <p class="more">More on the way: Experian, Acxiom, Equifax and TransUnion marketing lists, and Companies House.</p>
+</section>

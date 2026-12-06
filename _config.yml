@@ -1,0 +1,42 @@
+# Working title, change once the domain is picked
+title: UK Data Removal Guide
+description: Free, step-by-step guides to getting your name, address and phone number off UK people-search sites.
+url: "https://darthvader666uk.github.io"
+baseurl: "/uk-data-removal-guide"   # if a custom domain is added later: set url to it, baseurl to "", add a CNAME file
+lang: en_GB
+locale: en_GB
+timezone: Europe/London
+author: UK Data Removal Guide
+logo: /assets/favicon.svg
+
+# Paid service links. Plain links until an affiliate programme approves the site,
+# then swap the URL here once and every page updates.
+affiliate:
+  incogni: "https://incogni.com/"
+  deleteme: "https://joindeleteme.com/international/"
+
+# Search engine verification: paste the codes from Google Search Console and Bing Webmaster Tools
+# webmaster_verifications:   # uncomment once you have the codes
+#   google: ""
+#   bing: ""
+
+markdown: kramdown
+kramdown:
+  input: GFM
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: guide
+      image: /assets/social-card.png
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

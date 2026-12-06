@@ -1,0 +1,70 @@
+---
+layout: default
+---
+{% assign words = content | strip_html | number_of_words %}
+{% assign mins = words | divided_by: 200 | at_least: 1 %}
+<article class="guide">
+  <div class="guide-head">
+    <div class="wrap narrow">
+      {% if page.checked %}<p class="eyebrow">UK removal guide</p>{% endif %}
+      <h1>{{ page.title | split: " (" | first }}</h1>
+      {% if page.description %}<p class="lede">{{ page.description }}</p>{% endif %}
+      {% if page.checked %}
+      <div class="meta">
+        <span class="badge badge-ok">✓ Checked {{ page.checked | date: "%-d %b %Y" }}</span>
+        <span class="badge">{{ mins }} min read</span>
+        <span class="badge">Free route first</span>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+  <div class="wrap narrow prose">
+    {% if page.quick %}
+    <div class="quick-steps">
+      <p class="quick-title">Quick steps <span>(the short version)</span></p>
+      <ol>{% for s in page.quick %}<li>{{ s }}</li>{% endfor %}</ol>
+      <p class="quick-note">The full details, links and what to do IF it doesnt work are below.</p>
+    </div>
+    {% endif %}
+    {{ content }}
+  </div>
+
+  {% if page.checked %}
+  <div class="wrap narrow">
+    <aside class="coffee">
+      <div>
+        <strong>Did this save you a bit of hassle?</strong>
+        <p>Every guide here is free, checked by hand and kept up to date. If it helped, a coffee keeps it going :)</p>
+      </div>
+      <a class="btn btn-coffee" href="https://www.buymeacoffee.com/darthvader666uk" rel="noopener">☕ Buy me a coffee</a>
+    </aside>
+
+    {% assign others = site.pages | where_exp: "p", "p.checked" | where_exp: "p", "p.url != page.url" | sort: "order" %}
+    {% if others.size > 0 %}
+    <section class="related">
+      <h2>More UK removal guides</h2>
+      <div class="cards">
+        {% for g in others %}
+        <a class="card" href="{{ g.url | relative_url }}">
+          <h3>{{ g.title | split: " (" | first }}</h3>
+          <p>{{ g.description | truncatewords: 18 }}</p>
+          <span class="card-foot">Read guide <span class="arrow">→</span></span>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+  </div>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Guides", "item": "{{ '/' | absolute_url }}" },
+      { "@type": "ListItem", "position": 2, "name": {{ page.title | split: " (" | first | jsonify }}, "item": "{{ page.url | absolute_url }}" }
+    ]
+  }
+  </script>
+  {% endif %}
+</article>
