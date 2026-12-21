@@ -3,7 +3,7 @@ title: Paid data removal services in the UK, what each one actually covers (2026
 description: Incogni, DeleteMe and EraseMe checked against 192.com, TraceGenie and ukphonebook. Who serves the UK, who covers what, and what none of them can do for you.
 permalink: /paid-data-removal-services-uk/
 checked: 2026-12-06
-last_modified_at: 2026-12-06
+last_modified_at: 2026-12-21
 order: 4
 tag: Read before paying
 ---
@@ -13,6 +13,12 @@ Ok, read this one before you pay for anything.
 Removal services sponsor half of YouTube, and the pitch sounds perfect: pay monthly, they get you off every data broker. But, most of them were built for the US, and the UK sites that actually show your name and address work differently.
 
 SO I checked each service's own published lists against the main UK people-search sites.
+
+## Before paying: a free open-source option
+
+If you're comfortable running Python, [f*ck_data_brokers](https://databrokers.dev/) is a free, MIT-licensed tool that runs on your own computer. Its UK mode writes requests under the UK GDPR and Data Protection Act 2018, and its reviewed broker list includes 192.com, TraceGenie and ukphonebook. It can prepare and send requests, track replies and chase brokers that go quiet. The [source code is on GitHub](https://github.com/gary23w/f-ck_data_brokers).
+
+It is not a monitoring service: it does not search the web for every appearance of your data, prove that a removal succeeded or replace site-specific steps such as opting out of the open electoral register. You review the messages and forms yourself, and some sites still require their own form or a postal letter.
 
 ## Who covers what
 
